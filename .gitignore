@@ -1,0 +1,6 @@
+*.tmp
+*.bak
+debug_*.js
+debug_*.ps1
+temp_*
+**.ps1

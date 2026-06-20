@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一键导入课表数据</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 500px;
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        .info {
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        .btn {
+            padding: 15px 40px;
+            font-size: 18px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+        .btn-success:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(56, 239, 125, 0.4);
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            display: block;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎵 多彩旋律课时管理系统</h1>
+        <div class="info">
+            <p>点击下方按钮一键导入课表数据</p>
+            <p>数据来源：2026上半年最新课表.docx</p>
+            <p>共68条课时记录</p>
+        </div>
+        <button class="btn btn-primary" onclick="importData()">📥 一键导入课表</button>
+        <button class="btn btn-success" onclick="goToSystem()">🚀 进入系统</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        const scheduleData = {
+  "schedules": [
+    {"studentName": "米奇", "course": "声乐", "day": 1, "time": "17:15", "duration": 60, "note": ""},
+    {"studentName": "航航", "course": "钢琴", "day": 1, "time": "16:20", "duration": 60, "note": ""},
+    {"studentName": "小组课", "course": "书法", "day": 1, "time": "18:00", "duration": 60, "note": ""},
+    {"studentName": "小溪", "course": "钢琴", "day": 2, "time": "14:50", "duration": 60, "note": ""},
+    {"studentName": "李怡萱、李承泽、张若曦、刘炘豪", "course": "声乐", "day": 2, "time": "16:30", "duration": 60, "note": ""},
+    {"studentName": "曹维桢", "course": "钢琴", "day": 2, "time": "15:30", "duration": 60, "note": ""},
+    {"studentName": "妮妮", "course": "舞蹈", "day": 2, "time": "16:45", "duration": 60, "note": ""},
+    {"studentName": "小组课", "course": "书法", "day": 2, "time": "16:00", "duration": 60, "note": ""},
+    {"studentName": "张芮闻", "course": "钢琴", "day": 2, "time": "16:20", "duration": 60, "note": ""},
+    {"studentName": "郭储豪", "course": "街舞", "day": 2, "time": "17:30", "duration": 60, "note": ""},
+    {"studentName": "糖糖、曹维桢、张恩妍、曲芷萱、张瞬壹", "course": "英语", "day": 2, "time": "17:30", "duration": 60, "note": ""},
+    {"studentName": "米乐", "course": "钢琴", "day": 2, "time": "17:40", "duration": 60, "note": ""},
+    {"studentName": "郭子茜", "course": "古筝", "day": 2, "time": "18:10", "duration": 60, "note": ""},
+    {"studentName": "小组课", "course": "书法", "day": 3, "time": "16:30", "duration": 60, "note": ""},
+    {"studentName": "于周蕊", "course": "钢琴", "day": 3, "time": "17:05", "duration": 60, "note": ""},
+    {"studentName": "薛嘉怡、吕欣哲", "course": "声乐", "day": 3, "time": "17:50", "duration": 60, "note": ""},
+    {"studentName": "孙梓淇", "course": "古筝", "day": 4, "time": "18:00", "duration": 60, "note": ""},
+    {"studentName": "米乐、张子涵、依依、曹悦、魏子羡", "course": "书法", "day": 4, "time": "18:00", "duration": 60, "note": ""},
+    {"studentName": "航航", "course": "钢琴", "day": 4, "time": "16:20", "duration": 60, "note": ""},
+    {"studentName": "张晓莉、刘泽铭（临时）", "course": "舞蹈", "day": 5, "time": "10:30", "duration": 60, "note": ""},
+    {"studentName": "糖糖", "course": "古筝", "day": 5, "time": "16:00", "duration": 60, "note": ""},
+    {"studentName": "曹维桢", "course": "钢琴", "day": 5, "time": "18:30", "duration": 60, "note": ""},
+    {"studentName": "栾煜桐", "course": "古筝", "day": 5, "time": "18:00", "duration": 60, "note": ""},
+    {"studentName": "小组", "course": "画画", "day": 5, "time": "18:00", "duration": 60, "note": ""},
+    {"studentName": "可妍", "course": "声乐", "day": 5, "time": "16:20", "duration": 60, "note": ""},
+    {"studentName": "可妍", "course": "钢琴", "day": 5, "time": "17:00", "duration": 60, "note": ""},
+    {"studentName": "栾煜桐", "course": "古筝", "day": 5, "time": "18:50", "duration": 60, "note": ""},
+    {"studentName": "可儿", "course": "声乐", "day": 6, "time": "09:00", "duration": 60, "note": ""},
+    {"studentName": "王泽涵", "course": "钢琴", "day": 6, "time": "09:00", "duration": 60, "note": ""},
+    {"studentName": "陈美阁、魏子羡、马可", "course": "声乐", "day": 6, "time": "10:00", "duration": 60, "note": ""},
+    {"studentName": "米乐", "course": "钢琴", "day": 6, "time": "09:50", "duration": 60, "note": ""},
+    {"studentName": "小组课", "course": "书法", "day": 6, "time": "10:00", "duration": 60, "note": ""},
+    {"studentName": "皮皮、米可、闫景轩", "course": "声乐", "day": 6, "time": "10:00", "duration": 60, "note": ""},
+    {"studentName": "于周蕊", "course": "钢琴", "day": 6, "time": "11:00", "duration": 60, "note": ""},
+    {"studentName": "陈美格", "course": "古筝", "day": 6, "time": "11:00", "duration": 60, "note": ""},
+    {"studentName": "刘恩畅", "course": "古筝", "day": 6, "time": "12:20", "duration": 60, "note": ""},
+    {"studentName": "诺诺", "course": "声乐", "day": 6, "time": "15:30", "duration": 60, "note": ""},
+    {"studentName": "小溪", "course": "钢琴", "day": 6, "time": "14:00", "duration": 60, "note": ""},
+    {"studentName": "李果儿", "course": "古筝", "day": 6, "time": "13:00", "duration": 60, "note": ""},
+    {"studentName": "周涵毅", "course": "吉他", "day": 6, "time": "13:00", "duration": 60, "note": ""},
+    {"studentName": "王冠宜、王佩宁", "course": "声乐", "day": 6, "time": "15:30", "duration": 60, "note": ""},
+    {"studentName": "姜睿泽", "course": "钢琴", "day": 6, "time": "15:00", "duration": 60, "note": ""},
+    {"studentName": "赵伊辰", "course": "架子鼓", "day": 6, "time": "16:50", "duration": 60, "note": ""},
+    {"studentName": "冯宪伯", "course": "吉他", "day": 6, "time": "13:40", "duration": 60, "note": ""},
+    {"studentName": "苏鑫琪", "course": "声乐", "day": 6, "time": "16:20", "duration": 60, "note": ""},
+    {"studentName": "曲芷萱", "course": "钢琴", "day": 6, "time": "14:40", "duration": 60, "note": ""},
+    {"studentName": "暖暖", "course": "古筝", "day": 6, "time": "15:30", "duration": 60, "note": ""},
+    {"studentName": "姜霈泽", "course": "吉他", "day": 6, "time": "15:00", "duration": 60, "note": ""},
+    {"studentName": "李紫萱", "course": "声乐", "day": 6, "time": "17:30", "duration": 60, "note": ""},
+    {"studentName": "吕梓梦", "course": "古筝", "day": 6, "time": "17:30", "duration": 60, "note": ""},
+    {"studentName": "张晗", "course": "声乐", "day": 6, "time": "16:45", "duration": 60, "note": ""},
+    {"studentName": "魏鑫淼", "course": "吉他", "day": 6, "time": "16:30", "duration": 60, "note": ""},
+    {"studentName": "王鹤达、糖糖、曹维桢", "course": "大语文", "day": 7, "time": "10:30", "duration": 60, "note": ""},
+    {"studentName": "伊伊、张子涵、张恩硕、吴宇轩", "course": "书法", "day": 7, "time": "10:00", "duration": 60, "note": ""},
+    {"studentName": "战鸿轩", "course": "吉他", "day": 7, "time": "09:00", "duration": 60, "note": ""},
+    {"studentName": "临时", "course": "声乐", "day": 7, "time": "08:30", "duration": 60, "note": ""},
+    {"studentName": "万欣茹", "course": "爵士舞", "day": 7, "time": "10:30", "duration": 60, "note": ""},
+    {"studentName": "付浩轩", "course": "吉他", "day": 7, "time": "10:00", "duration": 60, "note": ""},
+    {"studentName": "陈萱文、伊伊、张海博", "course": "声乐", "day": 7, "time": "13:50", "duration": 60, "note": ""},
+    {"studentName": "熙宝", "course": "钢琴", "day": 7, "time": "14:00", "duration": 60, "note": ""},
+    {"studentName": "笑笑", "course": "口才", "day": 7, "time": "16:30", "duration": 60, "note": ""},
+    {"studentName": "刘思睿", "course": "吉他", "day": 7, "time": "12:20", "duration": 60, "note": ""},
+    {"studentName": "曹悦、崔辛然", "course": "舞蹈", "day": 7, "time": "13:30", "duration": 60, "note": ""},
+    {"studentName": "小组课", "course": "书法", "day": 7, "time": "15:30", "duration": 60, "note": ""},
+    {"studentName": "老年班", "course": "声乐", "day": 7, "time": "17:00", "duration": 60, "note": ""},
+    {"studentName": "纪林彤", "course": "古筝", "day": 7, "time": "17:15", "duration": 60, "note": ""},
+    {"studentName": "薛嘉怡、吕欣哲", "course": "声乐", "day": 7, "time": "17:50", "duration": 60, "note": ""}
+  ]
+};
+
+        function importData() {
+            try {
+                // 添加ID到每条记录
+                const schedules = scheduleData.schedules.map((s, index) => ({
+                    ...s,
+                    id: Date.now().toString(36) + Math.random().toString(36).substr(2, 9) + index
+                }));
+                
+                // 保存到localStorage
+                localStorage.setItem('schedules', JSON.stringify(schedules));
+                
+                const result = document.getElementById('result');
+                result.className = 'success';
+                result.innerHTML = '✅ 导入成功！共导入 ' + schedules.length + ' 条课时记录';
+                result.style.display = 'block';
+            } catch (error) {
+                const result = document.getElementById('result');
+                result.className = 'error';
+                result.innerHTML = '❌ 导入失败: ' + error.message;
+                result.style.display = 'block';
+            }
+        }
+
+        function goToSystem() {
+            window.location.href = 'schedule.html';
+        }
+    </script>
+</body>
+</html>
